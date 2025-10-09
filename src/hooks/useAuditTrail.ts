@@ -9,7 +9,18 @@ export default function useAuditTrail() {
     return contract.read.getLogsByProject?.([projectId]);
   };
 
-  return { contract, getLogsByProject };
+  const getAuditTrail = async (tokenId: number): Promise<{ type: string; at: number; actor: string; data?: string }[]> => {
+    // Placeholder/mock lifecycle
+    return [
+      { type: "ProjectRegistered", at: Math.floor(Date.now() / 1000) - 86400 * 5, actor: "0xCreator" },
+      { type: "ReadingVerified", at: Math.floor(Date.now() / 1000) - 86400 * 3, actor: "0xVerifier", data: "42" },
+      { type: "CreditMinted", at: Math.floor(Date.now() / 1000) - 86400 * 2, actor: "0xMinter", data: `Token #${tokenId}` },
+      { type: "Transfer", at: Math.floor(Date.now() / 1000) - 86400 * 1, actor: "0xUserA → 0xUserB" },
+      { type: "Retirement", at: Math.floor(Date.now() / 1000) - 3600 * 6, actor: "0xUserB", data: "Offset conference emissions" },
+    ];
+  };
+
+  return { contract, getLogsByProject, getAuditTrail };
 }
 
 

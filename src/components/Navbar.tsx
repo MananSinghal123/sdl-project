@@ -4,11 +4,13 @@ import WalletConnectButton from "@/components/WalletConnectButton";
 import { useTheme } from "next-themes";
 import { Moon, Sun, Wifi } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useAccount, useNetwork } from "wagmi";
+import { useAccount, useChainId, useConfig } from "wagmi";
 
 export default function Navbar() {
   const { theme, setTheme } = useTheme();
-  const { chain } = useNetwork();
+  const chainId = useChainId();
+  const config = useConfig();
+  const chain = config.chains.find((c) => c.id === chainId);
   const { isConnected } = useAccount();
   const [isOnline, setIsOnline] = useState(true);
 

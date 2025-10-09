@@ -10,6 +10,10 @@ const navItems = [
   { href: "/sensors", label: "Sensors", icon: Cpu },
   { href: "/data", label: "Data", icon: Database },
   { href: "/credits", label: "Credits", icon: BadgeCheck },
+  { href: "/marketplace", label: "Marketplace", icon: BadgeCheck },
+  { href: "/portfolio", label: "Portfolio", icon: FolderKanban },
+  { href: "/explorer", label: "Explorer", icon: FileSearch },
+  { href: "/analytics", label: "Analytics", icon: Database },
   { href: "/audit", label: "Audit", icon: FileSearch },
   { href: "/admin", label: "Admin", icon: ShieldCheck },
 ];
